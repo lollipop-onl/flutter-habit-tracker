@@ -20,9 +20,11 @@ class HabitWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.habit_widget)
 
-            val habitsJson = HomeWidgetPlugin.getData(context).getString("hw_habits_json", "[]")
-            val todayLabel = HomeWidgetPlugin.getData(context).getString("hw_today_label", "0 / 0 完了")
-            val completionRate = HomeWidgetPlugin.getData(context).getFloat("hw_completion_rate", 0.0f)
+            val widgetData = HomeWidgetPlugin.getData(context)
+            val habitsJson = widgetData.getString("hw_habits_json", "[]")
+            val todayLabel = widgetData.getString("hw_today_label", "0 / 0 完了")
+            val completionRateStr = widgetData.getString("hw_completion_rate", "0.0")
+            val completionRate = completionRateStr?.toFloatOrNull() ?: 0.0f
 
             val habitTextIds = intArrayOf(
                 R.id.habit_1, R.id.habit_2, R.id.habit_3, R.id.habit_4, R.id.habit_5

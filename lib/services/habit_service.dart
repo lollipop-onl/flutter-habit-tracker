@@ -34,6 +34,8 @@ class HabitService {
         }
         await saveHabits();
       }
+
+      await updateWidget();
     } catch (e) {
       debugPrint('Failed to load habits: $e');
     }
@@ -79,7 +81,7 @@ class HabitService {
 
   Future<void> updateWidget() async {
     try {
-      final widgetHabits = _habits.take(5).map((h) => {
+      final widgetHabits = _habits.take(5).map((h) {
         return {'name': h.name, 'emoji': h.emoji, 'done': h.isDone};
       }).toList();
 
@@ -88,9 +90,9 @@ class HabitService {
       final rate = total > 0 ? done / total : 0.0;
       final label = '$done / $total 完了';
 
-      await HomeWidget.saveWidgetData('hw_habits_json', jsonEncode(widgetHabits));
-      await HomeWidget.saveWidgetData('hw_completion_rate', rate);
-      await HomeWidget.saveWidgetData('hw_today_label', label);
+      await HomeWidget.saveWidgetData<String>('hw_habits_json', jsonEncode(widgetHabits));
+      await HomeWidget.saveWidgetData<String>('hw_completion_rate', rate.toString());
+      await HomeWidget.saveWidgetData<String>('hw_today_label', label);
       await HomeWidget.updateWidget(androidName: 'HabitWidgetProvider');
     } catch (e) {
       debugPrint('Failed to update widget: $e');
@@ -106,7 +108,7 @@ class HabitService {
         history = jsonDecode(historyJson);
       }
 
-      history[date] = _habits.map((h) => {
+      history[date] = _habits.map((h) {
         return {'id': h.id, 'name': h.name, 'emoji': h.emoji, 'isDone': h.isDone};
       }).toList();
 
